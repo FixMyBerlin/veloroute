@@ -1,5 +1,6 @@
-showInMenu: true
 position: 5
 imageAlt: Kreis Gütersloh
 image: ../../content/logosPartners/kreis-guetersloh/image.png
 href: https://www.kreis-guetersloh.de/
+name: Kreis Gütersloh
+role: Baulastträger

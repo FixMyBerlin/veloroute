@@ -1,5 +1,6 @@
-showInMenu: true
 position: 4
 imageAlt: Stadt Bielefeld
 image: ../../content/logosPartners/stadt-bielefeld/image.png
 href: https://www.bielefeld.de/
+name: Stadt Bielefeld
+role: Baulastträger
