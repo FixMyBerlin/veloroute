@@ -1,0 +1,59 @@
+---
+import Section from '@src/onepager/layouts/Section.astro'
+import { anchor, hasText } from '@src/onepager/sections/visibility'
+import { Picture } from 'astro:assets'
+import { getCollection, getEntry } from 'astro:content'
+
+const header = (await getEntry('homepage', 'index'))?.data.partners
+const partners = (await getCollection('logosPartners')).sort(
+  (a, b) => a.data.position - b.data.position,
+)
+const showText = partners.some(({ data }) => hasText(data.role) || hasText(data.description))
+---
+
+<Section id={anchor('partners')} title={header?.title} intro={header?.intro}>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[30px]">
+    {
+      partners.map(({ data }) => {
+        const Tag = data.href ? 'a' : 'div'
+        const link = data.href
+          ? { href: data.href, target: '_blank', rel: 'noopener noreferrer' }
+          : {}
+        return (
+          <Tag
+            data-card="partner"
+            {...link}
+            class="bg-card flex flex-col items-center rounded-[24px] p-6 text-center"
+          >
+            <div
+              data-partner-logo
+              class="flex h-28 w-full items-center justify-center rounded-xl bg-white px-4 py-4"
+            >
+              <Picture
+                src={data.image}
+                alt={data.imageAlt}
+                height={80}
+                densities={[1, 2]}
+                formats={['avif']}
+                fallbackFormat="webp"
+                pictureAttributes={{ class: 'contents' }}
+                class="h-full w-full max-w-44 object-contain"
+              />
+            </div>
+            {showText && (
+              <>
+                <p data-partner-name class="mt-4 font-bold">
+                  {hasText(data.name) ? data.name : data.imageAlt}
+                </p>
+                {hasText(data.role) && <p class="text-accent mt-1 text-sm">{data.role}</p>}
+                {hasText(data.description) && (
+                  <p class="mt-1 text-sm text-gray-600">{data.description}</p>
+                )}
+              </>
+            )}
+          </Tag>
+        )
+      })
+    }
+  </div>
+</Section>

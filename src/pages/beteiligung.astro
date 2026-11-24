@@ -13,6 +13,7 @@ if (page === undefined) return Astro.redirect('/404')
 
 const { Content } = await render(page)
 const { title, active, subtitle } = page.data
+if (active === false) return Astro.redirect('/404')
 
 const pageBodyBelowCharts = await getEntry('surveyresultspage', 'bodybelowcharts')
 if (pageBodyBelowCharts === undefined) return Astro.redirect('/404')

@@ -1,0 +1,74 @@
+---
+import { mdxComponentsAstro } from '@shared/cms/components/mdxComponentsAstro.astro'
+import Section from '@src/onepager/layouts/Section.astro'
+import ImageStack from '@src/onepager/sections/ImageStack.astro'
+import { anchor, hasText } from '@src/onepager/sections/visibility'
+import { proseClasses } from '@src/onepager/text/proseClasses'
+import { getCollection, getEntry, render } from 'astro:content'
+
+const homepage = await getEntry('homepage', 'index')
+const introEntry = await getEntry('homepage', 'bodyaftermilestones')
+const Intro =
+  introEntry && hasText(introEntry.body) ? (await render(introEntry)).Content : undefined
+const images = homepage?.data.timeline?.images ?? []
+
+const sorted = (await getCollection('homepageMilestones')).sort(
+  (a, b) => a.data.position - b.data.position,
+)
+const milestones = await Promise.all(
+  sorted.map(async (milestone) => ({
+    ...milestone.data,
+    Content: (await render(milestone)).Content,
+  })),
+)
+// The line turns dashed from the last done milestone on
+const lastDone = milestones.findLastIndex((milestone) => milestone.status === 'done')
+---
+
+<Section id={anchor('timeline')} title={homepage?.data.titleMilestones}>
+  {
+    Intro && (
+      <div slot="intro" class={proseClasses}>
+        <Intro components={mdxComponentsAstro} />
+      </div>
+    )
+  }
+  <div class="grid gap-8 lg:grid-cols-5 lg:gap-x-[30px]">
+    <ol class="lg:col-span-3">
+      {
+        milestones.map(({ title, status, Content }, index) => {
+          const done = status === 'done'
+          return (
+            <li data-milestone={status} class="relative pb-8 pl-10 last:pb-0">
+              {index < milestones.length - 1 && (
+                <span
+                  class:list={[
+                    'absolute top-7 -bottom-1 left-[11px] border-l-2',
+                    done ? 'border-accent' : 'border-gray-400',
+                    (!done || index === lastDone) && 'border-dashed',
+                  ]}
+                  aria-hidden="true"
+                />
+              )}
+              <span
+                class:list={[
+                  'absolute top-1 left-0 size-6 rounded-full',
+                  done ? 'bg-accent' : 'bg-gray-400',
+                ]}
+                aria-hidden="true"
+              />
+              <p class="font-bold">
+                {title}
+                <span class="sr-only">{done ? '(abgeschlossen)' : '(geplant)'}</span>
+              </p>
+              <div class:list={[proseClasses, 'prose-p:my-1 text-gray-700']}>
+                <Content components={mdxComponentsAstro} />
+              </div>
+            </li>
+          )
+        })
+      }
+    </ol>
+    {images.length > 0 && <ImageStack images={images} class="lg:col-span-2" />}
+  </div>
+</Section>

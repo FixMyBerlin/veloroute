@@ -1,33 +1,36 @@
 ---
-import { mdxComponentsAstro } from '@shared/cms/components/mdxComponentsAstro.astro'
-import Layout from '@shared/layouts/Layout.astro'
-import Section from '@shared/layouts/Section.astro'
-import HomepageFacts from '@shared/sections/HomepageFacts.astro'
-import HomepageHero from '@shared/sections/HomepageHero.astro'
-import HomepageLinks from '@shared/sections/HomepageLinks.astro'
-import HomepageMilestones from '@shared/sections/HomepageMilestones.astro'
-import SectionFaqs from '@shared/sections/SectionFaqs.astro'
-import { getEntry, render } from 'astro:content'
+import Layout from '@src/onepager/layouts/Layout.astro'
+import BodyAfterQuotes from '@src/onepager/sections/BodyAfterQuotes.astro'
+import Facts from '@src/onepager/sections/Facts.astro'
+import Faq from '@src/onepager/sections/Faq.astro'
+import Hero from '@src/onepager/sections/Hero.astro'
+import MapSection from '@src/onepager/sections/MapSection.astro'
+import News from '@src/onepager/sections/News.astro'
+import Overview from '@src/onepager/sections/Overview.astro'
+import Partners from '@src/onepager/sections/Partners.astro'
+import Quotes from '@src/onepager/sections/Quotes.astro'
+import Route from '@src/onepager/sections/Route.astro'
+import Timeline from '@src/onepager/sections/Timeline.astro'
+import { anchor, getVisibleSections } from '@src/onepager/sections/visibility'
+import { getEntry } from 'astro:content'
 
-const pageBeforeQuotes = await getEntry('homepage', 'index')
-if (pageBeforeQuotes === undefined) return Astro.redirect('/404')
-const pageAfterQuotes = await getEntry('homepage', 'bodyafterquotes')
-if (pageAfterQuotes === undefined) return Astro.redirect('/404')
+const homepage = await getEntry('homepage', 'index')
+const visible = await getVisibleSections()
 
-const { Content: ContentBeforeQuotes } = await render(pageBeforeQuotes)
-const { Content: ContentAfterQuotes } = await render(pageAfterQuotes)
+const overviewHref = visible.has('overview') ? `#${anchor('overview')}` : undefined
+const mapHref = visible.has('map') ? `#${anchor('map')}` : undefined
 ---
 
-<Layout title={pageBeforeQuotes.data.title}>
-  <HomepageHero />
-  <Section prose className="mt-16">
-    <ContentBeforeQuotes components={mdxComponentsAstro} />
-  </Section>
-  <Section prose>
-    <ContentAfterQuotes components={mdxComponentsAstro} />
-  </Section>
-  <HomepageFacts />
-  <HomepageMilestones />
-  <SectionFaqs showLink={false} />
-  <HomepageLinks />
+<Layout title={homepage?.data.title}>
+  <Hero slot="header" overviewHref={overviewHref} mapHref={mapHref} />
+  {visible.has('overview') && <Overview />}
+  {visible.has('quotes') && <Quotes />}
+  {visible.has('bodyAfterQuotes') && <BodyAfterQuotes />}
+  {visible.has('route') && <Route mapHref={mapHref} />}
+  {visible.has('map') && <MapSection />}
+  {visible.has('facts') && <Facts />}
+  {visible.has('timeline') && <Timeline />}
+  {visible.has('faq') && <Faq />}
+  {visible.has('news') && <News />}
+  {visible.has('partners') && <Partners />}
 </Layout>

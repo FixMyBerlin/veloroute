@@ -1,5 +1,5 @@
 export const META = {
-  title: 'Veloroute ehemalige B 68',
+  title: 'Veloroute (ehemalige B68)',
   description:
     'Die Veloroute entlang der ehemaligen Bundesstraße 68 – eine neue Radverkehrsachse von Borgholzhausen über Halle und Steinhagen bis nach Bielefeld. Rund 20 Kilometer für schnelles, sicheres und nachhaltiges Pendeln in der Regiopolregion Bielefeld.',
 }

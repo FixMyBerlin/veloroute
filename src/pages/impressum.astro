@@ -1,24 +1,52 @@
 ---
 import { mdxComponentsAstro } from '@shared/cms/components/mdxComponentsAstro.astro'
-import Layout from '@shared/layouts/Layout.astro'
-import Section from '@shared/layouts/Section.astro'
-import HomepageLogos from '@shared/sections/LogosSponsors.astro'
-import PageHeadline from '@shared/sections/PageHeadline.astro'
-import { getEntry, render } from 'astro:content'
+import LegalPage from '@src/onepager/layouts/LegalPage.astro'
+import { Picture } from 'astro:assets'
+import { getCollection, getEntry, render } from 'astro:content'
 
 const page = await getEntry('imprintpage', 'index')
 if (page === undefined) return Astro.redirect('/404')
 
 const { Content } = await render(page)
-const { title, subtitle } = page.data
+const sponsors = (await getCollection('logosSponsors')).sort(
+  (a, b) => a.data.position - b.data.position,
+)
 ---
 
-<Layout title={title} noindex>
-  <PageHeadline title={title} subtitle={subtitle} />
-
-  <Section prose>
-    <Content components={mdxComponentsAstro} />
-  </Section>
-
-  <HomepageLogos />
-</Layout>
+<LegalPage title={page.data.title}>
+  <Content components={mdxComponentsAstro} />
+  {
+    sponsors.length > 0 && (
+      <div slot="after" data-sponsors class="mt-12">
+        <h2 class="text-sm text-gray-600">Gefördert und unterstützt durch:</h2>
+        <ul class="mt-4 flex flex-wrap items-center gap-8">
+          {sponsors.map(({ data }) => {
+            const logo = (
+              <Picture
+                src={data.image}
+                alt={data.imageAlt}
+                height={56}
+                densities={[1, 2]}
+                formats={['avif']}
+                fallbackFormat="webp"
+                pictureAttributes={{ class: 'contents' }}
+                class="h-14 w-auto"
+              />
+            )
+            return (
+              <li>
+                {data.href ? (
+                  <a href={data.href} target="_blank" rel="noopener noreferrer">
+                    {logo}
+                  </a>
+                ) : (
+                  logo
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    )
+  }
+</LegalPage>
