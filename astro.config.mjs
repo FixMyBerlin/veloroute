@@ -94,6 +94,7 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    ssr: { noExternal: ['@keystatic/core', '@keystar/ui', '@react-aria/i18n'] },
   },
 
   env: {
