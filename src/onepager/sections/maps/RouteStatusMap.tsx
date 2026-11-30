@@ -1,4 +1,4 @@
-import { MAP_CONFIG } from '@config/map'
+import { MAP_CONFIG, SELECTED_LINE_COLOR } from '@config/map'
 import type { RouteGeometryFeature } from '@shared/cms/routegeometries.schema'
 import { getLinePaintRouteMap, routeSegmentStatus } from '@shared/sections/maps/statusDefinition'
 import { TipMarker } from '@shared/sections/maps/TipMarker'
@@ -38,28 +38,26 @@ const LOCALE = {
   'CooperativeGesturesHandler.MobileHelpText': 'Karte mit zwei Fingern bewegen',
 }
 
-// Moves the selected segment into view next to (desktop) or below (phone) the panel
-const FitSelectedSegment = ({
+// Keeps the whole route visible next to (desktop) or below (phone) the open panel
+const FitRouteBesidePanel = ({
   features,
-  lineSegments,
   loaded,
   selection,
-}: Omit<Props, 'segmentTitles'> & {
+}: Pick<Props, 'features'> & {
   loaded: boolean
   selection: ReturnType<typeof getSelection>
 }) => {
   const { current: map } = useMap()
 
   useEffect(
-    function fitMapToSelectedSegment() {
+    function fitRouteBesidePanel() {
       const selected = selection.slug
       if (!map || !loaded || !selected) return
-      const lines = features.filter((feature) => lineSegments[feature.id] === selected)
-      if (lines.length === 0) return
-      const [minLng, minLat, maxLng, maxLat] = bbox(featureCollection(lines))
+      const [minLng, minLat, maxLng, maxLat] = bbox(featureCollection(features))
       const desktop = window.matchMedia('(min-width: 1024px)').matches
       const panel = document.querySelector<HTMLElement>(`[data-segment-panel="${selected}"]`)
-      const top = Math.min((panel?.offsetHeight ?? 0) + 24, map.getContainer().clientHeight - 120)
+      // 48px clears the panel's top offset and the marker labels above the line
+      const top = Math.min((panel?.offsetHeight ?? 0) + 48, map.getContainer().clientHeight - 176)
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       map.fitBounds(
         [
@@ -69,13 +67,12 @@ const FitSelectedSegment = ({
         {
           padding: desktop
             ? { top: 60, bottom: 60, left: 500, right: 60 }
-            : { top, bottom: 40, left: 40, right: 40 },
-          maxZoom: 14,
+            : { top, bottom: 56, left: 40, right: 40 },
           duration: reduceMotion ? 0 : 600,
         },
       )
     },
-    [map, loaded, selection, features, lineSegments],
+    [map, loaded, selection, features],
   )
 
   return null
@@ -95,11 +92,13 @@ export const RouteStatusMap = ({ features, lineSegments, segmentTitles }: Props)
   const unlinked = featureCollection(features.filter((feature) => !lineSegments[feature.id]))
   const [minLng, minLat, maxLng, maxLat] = bbox(featureCollection(features))
 
-  // A line can have several parts; its marker sits on the longest one
+  const selectedLineIds = Object.keys(lineSegments).filter((id) => lineSegments[id] === selected)
+  // One marker per Abschnitt (or per line without one), placed on its longest part
   const markerParts: Record<string, { feature: RouteGeometryFeature; km: number }> = {}
   for (const feature of features) {
+    const key = lineSegments[feature.id] ?? feature.id
     const km = length(lineString(feature.geometry.coordinates))
-    if (km > (markerParts[feature.id]?.km ?? -1)) markerParts[feature.id] = { feature, km }
+    if (km > (markerParts[key]?.km ?? -1)) markerParts[key] = { feature, km }
   }
 
   const handleClick = (event: MapLayerMouseEvent) => {
@@ -153,12 +152,19 @@ export const RouteStatusMap = ({ features, lineSegments, segmentTitles }: Props)
           paint={{ ...getLinePaintRouteMap(), 'line-width': 5 }}
         />
         <Layer
+          id="route-lines-selected"
+          source="route-lines-linked"
+          type="line"
+          filter={['in', ['get', 'subsectionSlug'], ['literal', selectedLineIds]]}
+          paint={{ 'line-width': 6, 'line-color': SELECTED_LINE_COLOR }}
+        />
+        <Layer
           id="route-lines-hit"
           source="route-lines-linked"
           type="line"
           paint={{ 'line-width': 24, 'line-opacity': 0 }}
         />
-        {Object.values(markerParts).map(({ feature, km }) => {
+        {Object.entries(markerParts).map(([key, { feature, km }]) => {
           const status = feature.properties.status
             ? routeSegmentStatus.get(feature.properties.status)
             : undefined
@@ -179,7 +185,7 @@ export const RouteStatusMap = ({ features, lineSegments, segmentTitles }: Props)
           )
           return (
             <Marker
-              key={feature.id}
+              key={key}
               longitude={longitude}
               latitude={latitude}
               anchor="center"
@@ -216,12 +222,7 @@ export const RouteStatusMap = ({ features, lineSegments, segmentTitles }: Props)
             </Marker>
           )
         })}
-        <FitSelectedSegment
-          features={features}
-          lineSegments={lineSegments}
-          loaded={loaded}
-          selection={selection}
-        />
+        <FitRouteBesidePanel features={features} loaded={loaded} selection={selection} />
         <NavigationControl position="top-right" showCompass={false} />
         <AttributionControl compact position="bottom-right" />
       </Map>

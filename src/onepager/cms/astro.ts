@@ -79,6 +79,7 @@ export const astroOnepagerHeroDefinition = defineCollection({
     // Keystatic no longer writes `participation`, so a saved hero falls back to "off"
     return shared.extend({
       participation: shared.shape.participation.default({ discriminant: false }),
+      showMenu: z.boolean().optional(),
     })
   },
 })

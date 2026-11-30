@@ -37,7 +37,7 @@ const { segments } = await getSegments()
                 data-open-segment={entry.slug}
                 href={`?${SEGMENT_PARAM}=${entry.slug}${mapHref}`}
                 class:list={[
-                  'text-accent -mb-3 self-start pb-3 text-sm font-semibold underline-offset-4 hover:underline',
+                  'text-link hover:text-link-hover -mb-3 self-start pb-3 text-sm font-medium underline underline-offset-4',
                   rows.length > 0 ? 'mt-1 pt-3' : 'mt-auto pt-4',
                 ]}
               >

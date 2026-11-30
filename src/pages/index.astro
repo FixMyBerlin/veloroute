@@ -11,7 +11,7 @@ import Partners from '@src/onepager/sections/Partners.astro'
 import Quotes from '@src/onepager/sections/Quotes.astro'
 import Route from '@src/onepager/sections/Route.astro'
 import Timeline from '@src/onepager/sections/Timeline.astro'
-import { anchor, getVisibleSections } from '@src/onepager/sections/visibility'
+import { anchor, getVisibleSections, menuItems } from '@src/onepager/sections/visibility'
 import { getEntry } from 'astro:content'
 
 const homepage = await getEntry('homepage', 'index')
@@ -22,7 +22,7 @@ const mapHref = visible.has('map') ? `#${anchor('map')}` : undefined
 ---
 
 <Layout title={homepage?.data.title}>
-  <Hero slot="header" overviewHref={overviewHref} mapHref={mapHref} />
+  <Hero slot="header" overviewHref={overviewHref} mapHref={mapHref} menu={menuItems(visible)} />
   {visible.has('overview') && <Overview />}
   {visible.has('quotes') && <Quotes />}
   {visible.has('bodyAfterQuotes') && <BodyAfterQuotes />}

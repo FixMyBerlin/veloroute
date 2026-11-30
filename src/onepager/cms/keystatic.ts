@@ -183,6 +183,12 @@ export const keystaticOnepagerHeroConfig = singleton({
   ...keystaticHomepageHeroConfig,
   label: 'Kopfbereich',
   schema: {
+    showMenu: fields.checkbox({
+      label: 'Menü anzeigen',
+      description:
+        'Sprunglinks zu den Bereichen oben im Kopfbereich. Nur einschalten, wenn das Hintergrundbild dort ruhig genug ist.',
+      defaultValue: false,
+    }),
     title1: fields.text({
       label: 'Projekttitel',
       validation: { length: { min: 1, max: 80 } },

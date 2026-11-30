@@ -1,12 +1,18 @@
 ---
 import Brand from '@src/onepager/layouts/Brand.astro'
+import Menu from '@src/onepager/layouts/Menu.astro'
 import { Picture } from 'astro:assets'
 import { getEntry } from 'astro:content'
 
-type Props = { overviewHref?: string; mapHref?: string }
+type Props = {
+  overviewHref?: string
+  mapHref?: string
+  menu: { label: string; href: string }[]
+}
 
-const { overviewHref, mapHref } = Astro.props
+const { overviewHref, mapHref, menu } = Astro.props
 const hero = (await getEntry('homepageHero', 'index'))?.data
+const showMenu = Boolean(hero?.showMenu) && menu.length > 0
 ---
 
 {
@@ -25,10 +31,17 @@ const hero = (await getEntry('homepageHero', 'index'))?.data
         />
         <div class="absolute inset-0 -z-10 bg-white/35" aria-hidden="true" />
 
-        <div data-hero-bar class="flex justify-center px-5 pt-6 lg:pt-10">
+        <div
+          data-hero-bar
+          class:list={[
+            'flex px-5 pt-6 lg:pt-10',
+            showMenu ? 'items-center justify-between gap-4 lg:px-9' : 'justify-center',
+          ]}
+        >
           <a href="/" class="text-lg lg:text-xl">
             <Brand />
           </a>
+          {showMenu && <Menu items={menu} />}
         </div>
 
         <div class="hero-text flex flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center lg:gap-8">
