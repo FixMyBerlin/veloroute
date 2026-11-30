@@ -11,7 +11,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 const navButton =
   'flex size-12 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white group-hover:bg-card group-active:bg-card'
 const navClass =
-  'group flex cursor-pointer items-center gap-3 font-bold select-none touch-manipulation'
+  'group flex cursor-pointer items-center gap-3 text-sm font-bold select-none touch-manipulation lg:text-base'
 ---
 
 <Section id={anchor('quotes')} title={header?.title} intro={header?.intro}>
@@ -46,23 +46,17 @@ const navClass =
               </div>
             )}
             <div class:list={['lg:row-start-2', data.image && 'lg:col-start-2']}>
-              <svg
-                class="text-accent h-6 w-9"
-                viewBox="0 0 36 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M9 0h8l-7 24H2zM27 0h8l-7 24h-8z" />
-              </svg>
-              <blockquote class="mt-8 text-xl leading-snug lg:mt-14 lg:text-[2rem]">
+              <blockquote class="text-lg leading-snug md:text-xl lg:text-[2rem]">
                 „{data.quote}“
               </blockquote>
             </div>
             <figcaption
               class:list={['-mt-2 lg:row-start-3 lg:mt-8', data.image && 'lg:col-start-2']}
             >
-              <p class="text-lg font-bold">{data.name}</p>
-              {data.position && <p class="mt-1 text-gray-600">{data.position}</p>}
+              <p class="text-[16px]/6 font-bold lg:text-lg">{data.name}</p>
+              {data.position && (
+                <p class="mt-1 text-sm text-gray-600 lg:text-base">{data.position}</p>
+              )}
             </figcaption>
           </figure>
         ))

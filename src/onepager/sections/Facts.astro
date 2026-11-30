@@ -15,8 +15,10 @@ const facts = (await getCollection('homepageFacts')).sort(
     {
       facts.map(({ data }) => (
         <div data-card="fact" class="bg-card rounded-[24px] p-6">
-          <p class="text-accent text-3xl leading-tight font-bold">{data.fact}</p>
-          <p class="mt-2 font-bold">{data.subline}</p>
+          <p class="text-accent text-[28px] leading-tight font-bold md:text-[34px] lg:text-3xl">
+            {data.fact}
+          </p>
+          <p class="mt-2 text-sm font-bold lg:text-base">{data.subline}</p>
           {data.description && <p class="mt-2 text-sm text-gray-600">{data.description}</p>}
         </div>
       ))

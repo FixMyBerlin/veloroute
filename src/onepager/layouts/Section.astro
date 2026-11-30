@@ -17,12 +17,15 @@ const hasIntro = hasIntroSlot || hasText(intro)
         (hasTitle || hasIntro) && (
           <header class="mb-8 grid gap-4 lg:mb-12 lg:grid-cols-5 lg:gap-x-[30px]">
             {hasTitle && (
-              <h2 class="text-ink text-3xl leading-tight font-bold lg:col-span-3 lg:text-5xl">
+              <h2 class="text-ink text-2xl leading-tight font-bold md:text-[34px] lg:col-span-3 lg:text-5xl">
                 {title}
               </h2>
             )}
             {hasIntro && (
-              <div data-intro class="text-gray-600 lg:col-span-2 lg:col-start-4">
+              <div
+                data-intro
+                class="text-[16px]/[26px] text-gray-600 lg:col-span-2 lg:col-start-4 lg:text-base"
+              >
                 {hasIntroSlot ? <slot name="intro" /> : <p class="whitespace-pre-line">{intro}</p>}
               </div>
             )}

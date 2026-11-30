@@ -42,7 +42,7 @@ const showText = partners.some(({ data }) => hasText(data.role) || hasText(data.
             </div>
             {showText && (
               <>
-                <p data-partner-name class="mt-4 font-bold">
+                <p data-partner-name class="mt-4 text-[16px]/6 font-bold md:text-lg lg:text-base">
                   {hasText(data.name) ? data.name : data.imageAlt}
                 </p>
                 {hasText(data.role) && <p class="text-accent mt-1 text-sm">{data.role}</p>}

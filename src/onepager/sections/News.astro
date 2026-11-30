@@ -15,8 +15,10 @@ const external = { target: '_blank', rel: 'noopener noreferrer' }
         {links.map((link) => (
           <article data-card="news" class="bg-card flex flex-col rounded-[24px] p-6 lg:p-8">
             {hasText(link.date) && <p class="text-accent text-sm">{link.date}</p>}
-            <h3 class="mt-1 text-lg leading-snug font-bold">{link.label}</h3>
-            {hasText(link.text) && <p class="mt-4 text-sm text-gray-600">{link.text}</p>}
+            <h3 class="mt-1 text-base leading-snug font-bold md:text-lg">{link.label}</h3>
+            {hasText(link.text) && (
+              <p class="mt-4 text-[16px]/[26px] text-gray-600 lg:text-sm">{link.text}</p>
+            )}
             <a
               href={link.href}
               {...external}

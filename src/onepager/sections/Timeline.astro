@@ -61,7 +61,7 @@ const lastDone = milestones.findLastIndex((milestone) => milestone.status === 'd
                 {title}
                 <span class="sr-only">{done ? '(abgeschlossen)' : '(geplant)'}</span>
               </p>
-              <div class:list={[proseClasses, 'prose-p:my-1 text-gray-700']}>
+              <div class:list={[proseClasses, 'prose-sm md:prose-base prose-p:my-1 text-gray-700']}>
                 <Content components={mdxComponentsAstro} />
               </div>
             </li>
