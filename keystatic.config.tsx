@@ -22,7 +22,7 @@ import {
   keystaticOnepagerQuotesConfig,
   keystaticOnepagerRoutesegmentsConfig,
   keystaticOnepagerSponsorsConfig,
-} from '@src/onepager/cms/keystatic'
+} from '@shared/onepager/cms/keystatic'
 import { KEYSTATIC_STORAGE_KIND } from 'astro:env/client'
 
 export default config({

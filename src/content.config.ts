@@ -21,7 +21,7 @@ import {
   astroOnepagerRoutesegmentsDefinition,
   astroOnepagerSponsorsDefinition,
   astroQuotesTypesOnlyDefinition,
-} from '@src/onepager/cms/astro'
+} from '@shared/onepager/cms/astro'
 
 export const collections = {
   // singletons:
