@@ -93,12 +93,10 @@ export const RouteStatusMap = ({ features, lineSegments, segmentTitles }: Props)
   const [minLng, minLat, maxLng, maxLat] = bbox(featureCollection(features))
 
   const selectedLineIds = Object.keys(lineSegments).filter((id) => lineSegments[id] === selected)
-  // One marker per Abschnitt (or per line without one), placed on its longest part
   const markerParts: Record<string, { feature: RouteGeometryFeature; km: number }> = {}
   for (const feature of features) {
-    const key = lineSegments[feature.id] ?? feature.id
     const km = length(lineString(feature.geometry.coordinates))
-    if (km > (markerParts[key]?.km ?? -1)) markerParts[key] = { feature, km }
+    if (km > (markerParts[feature.id]?.km ?? -1)) markerParts[feature.id] = { feature, km }
   }
 
   const handleClick = (event: MapLayerMouseEvent) => {
