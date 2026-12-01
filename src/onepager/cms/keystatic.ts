@@ -290,7 +290,7 @@ const segmentSchema = keystaticRoutesegmentsConfig.schema
 
 export const keystaticOnepagerRoutesegmentsConfig = collection({
   ...keystaticRoutesegmentsConfig,
-  columns: ['title', 'position'],
+  columns: ['title', 'position', 'tsSlug'],
   schema: {
     title: segmentSchema.title,
     position: fields.number({
@@ -299,15 +299,18 @@ export const keystaticOnepagerRoutesegmentsConfig = collection({
         'Kleinere Zahl steht weiter vorne. Tipp: 10er-Sprünge, damit später Abschnitte dazwischen passen.',
       validation: { isRequired: true },
     }),
-    tsSlugs: fields.multiRelationship({
-      label: 'Trassenscout-Linien',
+    tsSlug: fields.relationship({
+      label: 'Trassenscout-Planungsabschnitt',
       description:
-        'Linien dieses Abschnitts auf der Karte. Eine Linie gehört höchstens zu einem Abschnitt. Nur verknüpfte Linien sind klickbar und öffnen die Detailansicht.',
+        'Linie dieses Abschnitts auf der Karte. Jeder Planungsabschnitt bekommt eine eigene Card und gehört höchstens zu einem Abschnitt. Nur verknüpfte Linien sind klickbar und öffnen die Detailansicht.',
       collection: 'routegeometries',
     }),
     teaser: fields.text({ label: 'Kurztext', description: ON_CARD_AND_PANEL, multiline: true }),
     operator: fields.text({ label: 'Baulastträger', description: ON_CARD_AND_PANEL }),
-    length: fields.text({ label: 'Länge', description: `${ON_CARD_AND_PANEL} Z. B. ca. 6,0 km.` }),
+    length: fields.text({
+      label: 'Länge',
+      description: `${ON_CARD_AND_PANEL} Leer lassen, dann kommt sie aus der Trassenscout-Linie.`,
+    }),
     participants: fields.text({ label: 'Beteiligt', description: ON_CARD_AND_PANEL }),
     customLabel: fields.text({
       label: 'Freies Feld: Bezeichnung',

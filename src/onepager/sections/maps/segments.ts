@@ -29,8 +29,8 @@ export const getSegments = async () => {
   const segments = [...entries]
     .sort((a, b) => a.data.position - b.data.position)
     .map((entry) => {
-      const lineIds = [...new Set(entry.data.tsSlugs)].filter((id) => {
-        if (!lines.has(id)) return false
+      const lineIds = [entry.data.tsSlug].filter((id): id is string => {
+        if (!id || !lines.has(id)) return false
         const owner = lineSegments[id]
         if (owner) {
           console.warn(

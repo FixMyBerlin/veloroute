@@ -124,7 +124,6 @@ export const astroOnepagerRoutesegmentsDefinition = defineCollection({
         .string()
         .nullish()
         .transform((v) => v ?? undefined),
-      tsSlugs: z.array(z.string()).optional(),
       teaser: z.string().optional(),
       length: z.string().optional(),
       participants: z.string().optional(),
