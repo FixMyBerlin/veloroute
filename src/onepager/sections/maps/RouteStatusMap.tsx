@@ -69,6 +69,8 @@ const FitRouteBesidePanel = ({
             ? { top: 60, bottom: 60, left: 500, right: 60 }
             : { top, bottom: 56, left: 40, right: 40 },
           duration: reduceMotion ? 0 : 600,
+          // flyTo (the default) jumps far off at min zoom, which phones sit at
+          linear: true,
         },
       )
     },
