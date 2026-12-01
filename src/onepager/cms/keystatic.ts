@@ -6,6 +6,7 @@ import { keystaticHomepageHeroConfig } from '@shared/cms/homepageHero.keystatic'
 import { keystaticHomepageQuotesConfig } from '@shared/cms/homepageQuotes.keystatic'
 import { keystaticImprintpageConfig } from '@shared/cms/imprintpage.keystatic'
 import { keystaticLogosPartnersConfig } from '@shared/cms/logosPartners.keystatic'
+import { keystaticLogosSponsorsConfig } from '@shared/cms/logosSponsors.keystatic'
 import { keystaticPrivacypolicypageConfig } from '@shared/cms/privacypolicypage.keystatic'
 import { keystaticRoutesegmentsConfig } from '@shared/cms/routesegments.keystatic'
 
@@ -168,6 +169,7 @@ export const keystaticOnepagerHomepageConfig = singleton({
         itemLabel: (props) => `${props.fields.label.value} (${props.fields.href.value})`,
       },
     ),
+    sponsors: sectionFields('Bereich: Gefördert und unterstützt durch', entriesIn('Förderer')),
     partners: sectionFields('Bereich: Projektpartner & Beteiligte', entriesIn('Projektpartner')),
     active: fields.checkbox({
       label: 'Menüpunkt anzeigen',
@@ -234,6 +236,20 @@ export const keystaticOnepagerQuotesConfig = collection({
 
 export const partnersBasePath = 'src/content/logosPartners'
 
+// Text under the logo on Projektpartner and Förderer cards
+const logoTextFields = (kind: string) => ({
+  name: fields.text({
+    label: 'Name',
+    description: `Sobald ein ${kind} eine Rolle oder Beschreibung hat, zeigen alle Cards Text unter dem Logo. Ohne Name steht dort der Alt-Text.`,
+  }),
+  role: fields.text({ label: 'Rolle/Zuständigkeit', description: 'Erscheint unter dem Namen.' }),
+  description: fields.text({
+    label: 'Beschreibung',
+    description: 'Erscheint unter der Rolle.',
+    multiline: true,
+  }),
+})
+
 const partnerSchema = keystaticLogosPartnersConfig.schema
 
 export const keystaticOnepagerPartnersConfig = collection({
@@ -245,17 +261,24 @@ export const keystaticOnepagerPartnersConfig = collection({
     position: partnerSchema.position,
     image: partnerSchema.image,
     href: partnerSchema.href,
-    name: fields.text({
-      label: 'Name',
-      description:
-        'Sobald ein Partner eine Rolle oder Beschreibung hat, zeigen alle Cards Text unter dem Logo. Ohne Name steht dort der Alt-Text.',
-    }),
-    role: fields.text({ label: 'Rolle/Zuständigkeit', description: 'Erscheint unter dem Namen.' }),
-    description: fields.text({
-      label: 'Beschreibung',
-      description: 'Erscheint unter der Rolle.',
-      multiline: true,
-    }),
+    ...logoTextFields('Partner'),
+  },
+})
+
+export const sponsorsBasePath = 'src/content/logosSponsors'
+
+const sponsorSchema = keystaticLogosSponsorsConfig.schema
+
+export const keystaticOnepagerSponsorsConfig = collection({
+  ...keystaticLogosSponsorsConfig,
+  label: 'Förderer',
+  columns: ['position'],
+  schema: {
+    imageAlt: sponsorSchema.imageAlt,
+    position: sponsorSchema.position,
+    image: sponsorSchema.image,
+    href: sponsorSchema.href,
+    ...logoTextFields('Förderer'),
   },
 })
 

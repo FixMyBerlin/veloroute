@@ -3,7 +3,6 @@ import { astroFaqspageDefinition } from '@shared/cms/faqspage.astro'
 import { astroHomepageFactsDefinition } from '@shared/cms/homepageFacts.astro'
 import { astroHomepageMilestonesDefinition } from '@shared/cms/homepageMilestones.astro'
 import { astroImprintpageDefinition } from '@shared/cms/imprintpage.astro'
-import { astroLogosSponsorsDefinition } from '@shared/cms/logosSponsors.astro'
 import { astroLogoWebsiteDefinition } from '@shared/cms/logoWebsite.astro'
 import { astroMapImagesDefinition } from '@shared/cms/mapImages.astro'
 import { astroPrivacypolicypageDefinition } from '@shared/cms/privacypolicypage.astro'
@@ -20,6 +19,7 @@ import {
   astroOnepagerPartnersDefinition,
   astroOnepagerQuotesDefinition,
   astroOnepagerRoutesegmentsDefinition,
+  astroOnepagerSponsorsDefinition,
   astroQuotesTypesOnlyDefinition,
 } from '@src/onepager/cms/astro'
 
@@ -41,7 +41,7 @@ export const collections = {
   onepagerQuotes: astroOnepagerQuotesDefinition,
   homepageFacts: astroHomepageFactsDefinition,
   homepageMilestones: astroHomepageMilestonesDefinition,
-  logosSponsors: astroLogosSponsorsDefinition,
+  logosSponsors: astroOnepagerSponsorsDefinition,
   logosPartners: astroOnepagerPartnersDefinition,
   mapImages: astroMapImagesDefinition,
   routesegments: astroOnepagerRoutesegmentsDefinition,

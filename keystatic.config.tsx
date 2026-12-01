@@ -3,7 +3,6 @@ import { config } from '@keystatic/core'
 import { keystaticFaqspageConfig } from '@shared/cms/faqspage.keystatic'
 import { keystaticHomepageFactsConfig } from '@shared/cms/homepageFacts.keystatic'
 import { keystaticHomepageMilestonesConfig } from '@shared/cms/homepageMilestones.keystatic'
-import { keystaticLogosSponsorsConfig } from '@shared/cms/logosSponsors.keystatic'
 import { keystaticLogoWebsiteConfig } from '@shared/cms/logoWebsite.keystatic'
 import { keystaticMapImagesConfig } from '@shared/cms/mapImages.keystatic'
 import { keystaticRoutegeometries } from '@shared/cms/routegeometries.keystatic'
@@ -22,6 +21,7 @@ import {
   keystaticOnepagerPrivacypolicypageConfig,
   keystaticOnepagerQuotesConfig,
   keystaticOnepagerRoutesegmentsConfig,
+  keystaticOnepagerSponsorsConfig,
 } from '@src/onepager/cms/keystatic'
 import { KEYSTATIC_STORAGE_KIND } from 'astro:env/client'
 
@@ -48,9 +48,10 @@ export default config({
         'homepageFacts',
         'homepageMilestones',
         'faqs',
+        'logosSponsors',
         'logosPartners',
       ],
-      'Footer & Rechtliches': ['footer', 'imprintpage', 'privacypolicypage', 'logosSponsors'],
+      'Footer & Rechtliches': ['footer', 'imprintpage', 'privacypolicypage'],
     },
   },
   singletons: {
@@ -70,7 +71,7 @@ export default config({
     homepageQuotes: keystaticOnepagerQuotesConfig,
     homepageFacts: { ...keystaticHomepageFactsConfig, label: 'Kennzahlen' },
     homepageMilestones: { ...keystaticHomepageMilestonesConfig, label: 'Zeitplan' },
-    logosSponsors: { ...keystaticLogosSponsorsConfig, label: 'Förderer (Impressum)' },
+    logosSponsors: keystaticOnepagerSponsorsConfig,
     logosPartners: keystaticOnepagerPartnersConfig,
     mapImages: keystaticMapImagesConfig,
     routesegments: keystaticOnepagerRoutesegmentsConfig,

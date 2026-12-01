@@ -11,6 +11,7 @@ export type SectionId =
   | 'timeline'
   | 'faq'
   | 'news'
+  | 'sponsors'
   | 'partners'
 
 export const SECTIONS: readonly { id: SectionId; anchor?: string; menuLabel?: string }[] = [
@@ -23,6 +24,7 @@ export const SECTIONS: readonly { id: SectionId; anchor?: string; menuLabel?: st
   { id: 'timeline', anchor: 'zeitplan', menuLabel: 'Zeitplan' },
   { id: 'faq', anchor: 'faq' },
   { id: 'news', anchor: 'aktuelles', menuLabel: 'Aktuelles' },
+  { id: 'sponsors', anchor: 'foerderer' },
   { id: 'partners', anchor: 'projektpartner', menuLabel: 'Projektpartner' },
 ]
 
@@ -44,15 +46,17 @@ export const getVisibleSections = async () => {
   const homepage = await getEntry('homepage', 'index')
   const afterQuotes = await getEntry('homepage', 'bodyafterquotes')
   const data = homepage?.data
-  const [quotes, segments, geometries, facts, milestones, faqs, partners] = await Promise.all([
-    getCollection('onepagerQuotes'),
-    getCollection('routesegments'),
-    getRouteLines(),
-    getCollection('homepageFacts'),
-    getCollection('homepageMilestones'),
-    getCollection('faqs'),
-    getCollection('logosPartners'),
-  ])
+  const [quotes, segments, geometries, facts, milestones, faqs, sponsors, partners] =
+    await Promise.all([
+      getCollection('onepagerQuotes'),
+      getCollection('routesegments'),
+      getRouteLines(),
+      getCollection('homepageFacts'),
+      getCollection('homepageMilestones'),
+      getCollection('faqs'),
+      getCollection('logosSponsors'),
+      getCollection('logosPartners'),
+    ])
 
   const visible: Record<SectionId, boolean> = {
     overview:
@@ -65,6 +69,7 @@ export const getVisibleSections = async () => {
     timeline: isOn(data?.timeline) && milestones.length > 0,
     faq: isOn(data?.faq) && faqs.length > 0,
     news: isOn(data?.news) && Boolean(data?.links?.length),
+    sponsors: isOn(data?.sponsors) && sponsors.length > 0,
     partners: isOn(data?.partners) && partners.length > 0,
   }
 

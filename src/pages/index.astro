@@ -10,6 +10,7 @@ import Overview from '@src/onepager/sections/Overview.astro'
 import Partners from '@src/onepager/sections/Partners.astro'
 import Quotes from '@src/onepager/sections/Quotes.astro'
 import Route from '@src/onepager/sections/Route.astro'
+import Sponsors from '@src/onepager/sections/Sponsors.astro'
 import Timeline from '@src/onepager/sections/Timeline.astro'
 import { anchor, getVisibleSections, menuItems } from '@src/onepager/sections/visibility'
 import { getEntry } from 'astro:content'
@@ -32,5 +33,6 @@ const mapHref = visible.has('map') ? `#${anchor('map')}` : undefined
   {visible.has('timeline') && <Timeline />}
   {visible.has('faq') && <Faq />}
   {visible.has('news') && <News />}
+  {visible.has('sponsors') && <Sponsors />}
   {visible.has('partners') && <Partners />}
 </Layout>

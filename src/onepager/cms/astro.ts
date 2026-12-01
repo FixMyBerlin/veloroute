@@ -2,6 +2,7 @@ import { astroHomepageDefinition } from '@shared/cms/homepage.astro'
 import { astroHomepageHeroDefinition } from '@shared/cms/homepageHero.astro'
 import { astroHomepageQuotesDefinition } from '@shared/cms/homepageQuotes.astro'
 import { astroLogosPartnersDefinition } from '@shared/cms/logosPartners.astro'
+import { astroLogosSponsorsDefinition } from '@shared/cms/logosSponsors.astro'
 import { astroRoutesegmentsDefinition } from '@shared/cms/routesegments.astro'
 import { loader } from '@shared/cms/utils/loader'
 import { z } from 'astro/zod'
@@ -13,6 +14,7 @@ import {
   newsVariants,
   partnersBasePath,
   quotesBasePath,
+  sponsorsBasePath,
 } from './keystatic'
 
 // Returns a shared collection's schema so it can be extended without touching shared/
@@ -68,6 +70,7 @@ export const astroOnepagerHomepageDefinition = defineCollection({
           intro: z.string().optional(),
         })
         .optional(),
+      sponsors: section.optional(),
       partners: section.optional(),
     }),
 })
@@ -96,14 +99,20 @@ export const astroOnepagerQuotesDefinition = defineCollection({
     schemaOf(astroHomepageQuotesDefinition)(ctx).extend({ image: ctx.image().optional() }),
 })
 
+const logoText = {
+  name: z.string().optional(),
+  role: z.string().optional(),
+  description: z.string().optional(),
+}
+
 export const astroOnepagerPartnersDefinition = defineCollection({
   loader: loader(partnersBasePath, 'yaml'),
-  schema: (ctx) =>
-    schemaOf(astroLogosPartnersDefinition)(ctx).extend({
-      name: z.string().optional(),
-      role: z.string().optional(),
-      description: z.string().optional(),
-    }),
+  schema: (ctx) => schemaOf(astroLogosPartnersDefinition)(ctx).extend(logoText),
+})
+
+export const astroOnepagerSponsorsDefinition = defineCollection({
+  loader: loader(sponsorsBasePath, 'yaml'),
+  schema: (ctx) => schemaOf(astroLogosSponsorsDefinition)(ctx).extend(logoText),
 })
 
 // Legacy `type: 'content'` keeps entry.slug for the old route pages; add a loader once they are gone

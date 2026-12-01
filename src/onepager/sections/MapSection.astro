@@ -50,7 +50,10 @@ const panels = await Promise.all(
               class="segment-panel absolute inset-x-2 top-2 z-10 max-h-[50%] overflow-y-auto rounded-[20px] bg-white p-6 outline-none lg:inset-x-auto lg:top-4 lg:bottom-4 lg:left-4 lg:max-h-none lg:w-[440px] lg:rounded-[24px] lg:p-8"
             >
               <div class="flex items-start justify-between gap-4">
-                <h3 id={`segment-${entry.slug}`} class="text-lg leading-snug font-bold">
+                <h3
+                  id={`segment-${entry.slug}`}
+                  class="text-base leading-snug font-bold lg:text-lg"
+                >
                   {title}
                 </h3>
                 <button
@@ -71,7 +74,9 @@ const panels = await Promise.all(
                   </svg>
                 </button>
               </div>
-              {hasText(teaser) && <p class="mt-2 text-lg text-gray-700">{teaser}</p>}
+              {hasText(teaser) && (
+                <p class="mt-2 text-sm/normal text-gray-700 lg:text-lg">{teaser}</p>
+              )}
               {rows.length > 0 && (
                 <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
                   {rows.map(({ label, value }) => (
