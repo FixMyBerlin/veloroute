@@ -1,14 +1,5 @@
 ---
-import { mdxComponentsAstro } from '@shared/cms/components/mdxComponentsAstro.astro'
-import LegalPage from '@shared/onepager/layouts/LegalPage.astro'
-import { getEntry, render } from 'astro:content'
-
-const page = await getEntry('privacypolicypage', 'index')
-if (page === undefined) return Astro.redirect('/404')
-
-const { Content } = await render(page)
+import LegalEntryPage from '@shared/onepager/pages/LegalEntryPage.astro'
 ---
 
-<LegalPage title={page.data.title} proseClass="prose-td:break-all">
-  <Content components={mdxComponentsAstro} />
-</LegalPage>
+<LegalEntryPage collection="privacypolicypage" proseClass="prose-td:break-all" />

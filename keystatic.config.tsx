@@ -1,28 +1,6 @@
 import { BASE_CONFIG } from '@config/config'
 import { config } from '@keystatic/core'
-import { keystaticFaqspageConfig } from '@shared/cms/faqspage.keystatic'
-import { keystaticHomepageFactsConfig } from '@shared/cms/homepageFacts.keystatic'
-import { keystaticHomepageMilestonesConfig } from '@shared/cms/homepageMilestones.keystatic'
-import { keystaticLogoWebsiteConfig } from '@shared/cms/logoWebsite.keystatic'
-import { keystaticMapImagesConfig } from '@shared/cms/mapImages.keystatic'
-import { keystaticRoutegeometries } from '@shared/cms/routegeometries.keystatic'
-import { keystaticRoutepageConfig } from '@shared/cms/routepage.keystatic'
-import { keystaticRoutesegmentdetailsConfig } from '@shared/cms/routesegmentdetails.keystatic'
-import { keystaticSimplifiedlanguagepageConfig } from '@shared/cms/simplifiedlanguagepage.keystatic'
-import { keystaticSurveyresultsConfig } from '@shared/cms/surveyresults.keystatic'
-import { keystaticSurveyresultspageConfig } from '@shared/cms/surveyresultspage.keystatic'
-import {
-  keystaticFooterConfig,
-  keystaticOnepagerFaqsConfig,
-  keystaticOnepagerHeroConfig,
-  keystaticOnepagerHomepageConfig,
-  keystaticOnepagerImprintpageConfig,
-  keystaticOnepagerPartnersConfig,
-  keystaticOnepagerPrivacypolicypageConfig,
-  keystaticOnepagerQuotesConfig,
-  keystaticOnepagerRoutesegmentsConfig,
-  keystaticOnepagerSponsorsConfig,
-} from '@shared/onepager/cms/keystatic'
+import { onepagerKeystatic } from '@shared/onepager/cms/keystaticSite'
 import { KEYSTATIC_STORAGE_KIND } from 'astro:env/client'
 
 export default config({
@@ -39,47 +17,8 @@ export default config({
       name: BASE_CONFIG.CMS_NAME,
       mark: () => <img src={BASE_CONFIG.CMS_LOGO_PATH} height={27} />,
     },
-    navigation: {
-      Startseite: [
-        'homepageHero',
-        'homepage',
-        'homepageQuotes',
-        'routesegments',
-        'homepageFacts',
-        'homepageMilestones',
-        'faqs',
-        'logosSponsors',
-        'logosPartners',
-      ],
-      'Footer & Rechtliches': ['footer', 'imprintpage', 'privacypolicypage'],
-    },
+    navigation: onepagerKeystatic.navigation,
   },
-  singletons: {
-    homepageHero: keystaticOnepagerHeroConfig,
-    homepage: keystaticOnepagerHomepageConfig,
-    footer: keystaticFooterConfig,
-    routespage: keystaticRoutepageConfig,
-    surveyresultspage: keystaticSurveyresultspageConfig,
-    surveyresults: keystaticSurveyresultsConfig,
-    faqspage: keystaticFaqspageConfig,
-    simplifiedlanguagepage: keystaticSimplifiedlanguagepageConfig,
-    imprintpage: keystaticOnepagerImprintpageConfig,
-    privacypolicypage: keystaticOnepagerPrivacypolicypageConfig,
-    logoWebsite: keystaticLogoWebsiteConfig,
-  },
-  collections: {
-    homepageQuotes: keystaticOnepagerQuotesConfig,
-    homepageFacts: { ...keystaticHomepageFactsConfig, label: 'Kennzahlen' },
-    homepageMilestones: { ...keystaticHomepageMilestonesConfig, label: 'Zeitplan' },
-    logosSponsors: keystaticOnepagerSponsorsConfig,
-    logosPartners: keystaticOnepagerPartnersConfig,
-    mapImages: keystaticMapImagesConfig,
-    routesegments: keystaticOnepagerRoutesegmentsConfig,
-    routesegmentdetails: keystaticRoutesegmentdetailsConfig,
-    routegeometries: {
-      ...keystaticRoutegeometries,
-      label: 'Kartenlinien (aus Trassenscout) [READONLY]',
-    },
-    faqs: keystaticOnepagerFaqsConfig,
-  },
+  singletons: onepagerKeystatic.singletons,
+  collections: onepagerKeystatic.collections,
 })
