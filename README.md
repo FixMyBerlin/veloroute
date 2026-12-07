@@ -1,7 +1,7 @@
 # About Veloroute
 
 - [Website](https://veloroute.example.de)
-- [CMS Keystatic at Netlify](https://cms-rsv-veloroute.netlify.app/keystatic)
+- [CMS Keystatic at Netlify](https://veloroute-b68.netlify.app/keystatic)
 
 # Project structure
 
