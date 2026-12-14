@@ -17,6 +17,8 @@
   --color-link: #0086ee;
   --color-link-hover: #02508d;
   --color-card: #f5f5f5;
+  /* Thin outline around the cards */
+  --color-card-outline: #e05a00;
   --color-tint: #dbebf9;
   --color-ink: #111827;
 }
